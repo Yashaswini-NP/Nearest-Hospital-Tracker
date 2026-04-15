@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareFinder - Nearest Hospital Tracker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="welcome">
+    <div class="glass-panel text-center center-box">
+        <div class="icon-container">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="heartbeat-icon"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+        </div>
+        <h1 class="gradient-text">CareFinder</h1>
+        <p class="subtitle">Discover hospitals, clinics, and critical care centers near you with real-time mapping.</p>
+        <a href="/search_page">
+            <button class="primary-btn glow-effect">Find Care Now</button>
+        </a>
+    </div>
+</body>
+</html>

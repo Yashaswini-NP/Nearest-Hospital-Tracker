@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Care - CareFinder</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="search-page">
+    <nav class="navbar glass-nav">
+        <div class="logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="heartbeat-icon-small"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+            <span>CareFinder</span>
+        </div>
+        <a href="/" class="nav-link">Home</a>
+    </nav>
+
+    <div class="main-layout">
+        <aside class="sidebar glass-panel">
+            <h2>Find Nearby Hospitals</h2>
+            <div class="search-bar">
+                <input id="city" type="text" placeholder="Enter city (e.g. Bangalore)..." onkeypress="handleEnter(event)">
+                <button onclick="useMyLocation()" class="primary-btn location-btn" title="Use My Location">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="3"></circle></svg>
+                </button>
+                <button onclick="search()" class="primary-btn search-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </button>
+            </div>
+            
+            <div id="filters" class="filters-container hidden">
+                <select id="filter-speciality" onchange="applyFilters()">
+                    <option value="All">All Specialities</option>
+                    <option value="General">General</option>
+                    <option value="Maternity">Maternity</option>
+                    <option value="Dentist">Dentist</option>
+                    <option value="Psychiatry">Psychiatry</option>
+                    <option value="Eye">Eye / Ophthalmology</option>
+                    <option value="Orthopaedic">Orthopaedic</option>
+                </select>
+                <div class="filter-toggles">
+                    <label class="toggle-label"><input type="checkbox" id="filter-emergency" onchange="applyFilters()"> 🚨 ER Only</label>
+                    <label class="toggle-label"><input type="checkbox" id="filter-wheelchair" onchange="applyFilters()"> ♿ Accessible</label>
+                    <label class="toggle-label"><input type="checkbox" id="filter-helipad" onchange="applyFilters()"> 🚁 Helipad</label>
+                </div>
+            </div>
+
+            <button onclick="findBest()" class="accent-btn full-width hidden" id="bestBtn">
+                ⭐ Highlight Best Emergency Option
+            </button>
+
+            <div id="loading" class="hidden loader-container">
+                <div class="spinner"></div>
+                <p>Locating facilities...</p>
+            </div>
+
+            <div id="results" class="results-container">
+                <div class="empty-state">
+                    <p>Enter a city name to discover nearby healthcare facilities.</p>
+                </div>
+            </div>
+        </aside>
+
+        <main class="map-container glass-panel">
+            <div id="map"></div>
+        </main>
+    </div>
+
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
